@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FACE OF NEW LIFE STUDY CAMP 2025 - Online Voting (Demo)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff69b4 0%, #87ceeb 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #ff69b4, #87ceeb);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .title i {
+            color: #ff69b4;
+            margin-right: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 3rem 0;
+        }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+            margin: 0 auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .download-icon {
+            font-size: 3rem;
+            color: #87ceeb;
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .download-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .download-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Contestants Section */
+        .contestants-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .contestants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Bento Floating Cards */
+        .contestant-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contestant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff69b4, #87ceeb);
+        }
+
+        .contestant-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .contestant-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid #87ceeb;
+            box-shadow: 0 8px 20px rgba(135, 206, 235, 0.3);
+        }
+
+        .contestant-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contestant-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .vote-count {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff69b4;
+            margin-bottom: 1.5rem;
+        }
+
+        .vote-btn {
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+        }
+
+        .close:hover {
+            color: #ff69b4;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .contestant-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .contestant-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .contestant-info h3 {
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        /* Form Styles */
+        .voting-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #87ceeb;
+        }
+
+        .payment-info {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #ff69b4;
+        }
+
+        .payment-info h4 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .payment-info p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .payment-info strong {
+            color: #333;
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            max-width: 300px;
+            animation: slideInRight 0.3s ease-out;
+            font-weight: 500;
+            color: white;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .contestants-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .download-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .chart-container {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contestant-card {
+                padding: 1.5rem;
+            }
+            
+            .contestant-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="title">
+                <i class="fas fa-crown"></i>
+                FACE OF NEW LIFE STUDY CAMP 2025
+            </h1>
+            <p class="subtitle">Cast your vote for your favorite contestant</p>
+        </div>
+    </header>
+
+    <!-- Download Section -->
+    <section class="download-section">
+        <div class="container">
+            <div class="download-card">
+                <div class="download-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="download-content">
+                    <h3>Get Our Mobile App</h3>
+                    <p>Download the official voting app for the best experience</p>
+                    <button class="download-btn" onclick="downloadApp()">
+                        <i class="fas fa-download"></i>
+                        Download App
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contestants Grid -->
+    <section class="contestants-section">
+        <div class="container">
+            <h2 class="section-title">Meet Our Contestants</h2>
+            <div class="contestants-grid" id="contestantsGrid">
+                <!-- Contestants will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Voting Modal -->
+    <div class="modal" id="votingModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Cast Your Vote</h2>
+                <div class="contestant-info" id="modalContestantInfo">
+                    <!-- Contestant info will be displayed here -->
+                </div>
+            </div>
+            <form id="votingForm" class="voting-form">
+                <div class="form-group">
+                    <label for="voterName">Your Name</label>
+                    <input type="text" id="voterName" name="voterName" required>
+                </div>
+                <div class="form-group">
+                    <label for="voterPhone">Phone Number</label>
+                    <input type="tel" id="voterPhone" name="voterPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="voteCount">Number of Votes</label>
+                    <input type="number" id="voteCount" name="voteCount" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Payment Amount (GHS)</label>
+                    <input type="number" id="amount" name="amount" min="1" step="0.01" value="1.00" required>
+                </div>
+                <div class="payment-info">
+                    <h4>Payment Details</h4>
+                    <p><strong>MTN Mobile Money:</strong> 0555256730</p>
+                    <p><strong>Reference:</strong> <span id="paymentReference"></span></p>
+                    <p><strong>Total Amount:</strong> <span id="totalAmount">GHS 1.00</span></p>
+                </div>
+                <button type="submit" class="vote-btn">
+                    <i class="fas fa-vote-yea"></i>
+                    Submit Vote & Pay
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container">
+            <h2 class="section-title">Live Voting Results</h2>
+            <div class="chart-container">
+                <canvas id="votesChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FACE OF NEW LIFE STUDY CAMP. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Demo data
+        let contestants = [
+            {
+                id: 1,
+                name: "Sarah Johnson",
+                image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face",
+                votes: 45,
+                description: "Passionate about community service and youth empowerment"
+            },
+            {
+                id: 2,
+                name: "Michael Chen",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
+                votes: 38,
+                description: "Dedicated to academic excellence and leadership"
+            },
+            {
+                id: 3,
+                name: "Aisha Patel",
+                image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face",
+                votes: 52,
+                description: "Advocate for environmental sustainability"
+            },
+            {
+                id: 4,
+                name: "David Osei",
+                image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face",
+                votes: 29,
+                description: "Champion of cultural diversity and inclusion"
+            },
+            {
+                id: 5,
+                name: "Fatima Hassan",
+                image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&crop=face",
+                votes: 41,
+                description: "Inspiring future leaders through mentorship"
+            },
+            {
+                id: 6,
+                name: "James Wilson",
+                image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=face",
+                votes: 33,
+                description: "Innovator in technology and education"
+            }
+        ];
+
+        let votesChart = null;
+        let selectedContestant = null;
+
+        // Color palette for chart bars
+        const chartColors = [
+            '#FF69B4', '#87CEEB', '#FFB6C1', '#4682B4', '#FF1493', '#00BFFF'
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            renderContestants();
+            initializeChart();
+            setupEventListeners();
+        });
+
+        // Render contestants in the grid
+        function renderContestants() {
+            const contestantsGrid = document.getElementById('contestantsGrid');
+            contestantsGrid.innerHTML = '';
+            
+            contestants.forEach(contestant => {
+                const card = document.createElement('div');
+                card.className = 'contestant-card';
+                card.innerHTML = `
+                    <img src="${contestant.image}" alt="${contestant.name}" class="contestant-image">
+                    <h3 class="contestant-name">${contestant.name}</h3>
+                    <p class="contestant-description">${contestant.description}</p>
+                    <div class="vote-count">${contestant.votes} votes</div>
+                    <button class="vote-btn" onclick="openVotingModal(${contestant.id})">
+                        <i class="fas fa-vote-yea"></i>
+                        Vote Now
+                    </button>
+                `;
+                contestantsGrid.appendChild(card);
+            });
+        }
+
+        // Initialize Chart.js
+        function initializeChart() {
+            const ctx = document.getElementById('votesChart').getContext('2d');
+            
+            votesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Votes',
+                        data: [],
+                        backgroundColor: chartColors,
+                        borderColor: chartColors.map(color => color + '80'),
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Live Voting Results',
+                            font: {
+                                size: 18,
+                                weight: 'bold'
+                            },
+                            color: '#333'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            ticks: {
+                                color: '#666',
+                                font: {
+                                    weight: '600'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#666',
+                                font: {
+                                    weight: '600'
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+            updateChart();
+        }
+
+        // Update chart with current data
+        function updateChart() {
+            if (!votesChart) return;
+            
+            // Sort contestants by votes (highest to lowest)
+            const sortedContestants = [...contestants].sort((a, b) => b.votes - a.votes);
+            
+            votesChart.data.labels = sortedContestants.map(c => c.name);
+            votesChart.data.datasets[0].data = sortedContestants.map(c => c.votes);
+            votesChart.data.datasets[0].backgroundColor = sortedContestants.map((_, index) => 
+                chartColors[index % chartColors.length]
+            );
+            votesChart.data.datasets[0].borderColor = sortedContestants.map((_, index) => 
+                chartColors[index % chartColors.length] + '80'
+            );
+            
+            votesChart.update('active');
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            const votingForm = document.getElementById('votingForm');
+            const voteCountInput = document.getElementById('voteCount');
+            const amountInput = document.getElementById('amount');
+            const votingModal = document.getElementById('votingModal');
+            
+            votingForm.addEventListener('submit', handleVoteSubmission);
+            voteCountInput.addEventListener('input', updateTotalAmount);
+            amountInput.addEventListener('input', updateTotalAmount);
+            
+            window.addEventListener('click', (event) => {
+                if (event.target === votingModal) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Open voting modal
+        function openVotingModal(contestantId) {
+            selectedContestant = contestants.find(c => c.id === contestantId);
+            if (!selectedContestant) return;
+            
+            const modalContestantInfo = document.getElementById('modalContestantInfo');
+            const paymentReference = document.getElementById('paymentReference');
+            
+            modalContestantInfo.innerHTML = `
+                <img src="${selectedContestant.image}" alt="${selectedContestant.name}">
+                <h3>${selectedContestant.name}</h3>
+            `;
+            
+            paymentReference.textContent = selectedContestant.name;
+            
+            const votingForm = document.getElementById('votingForm');
+            const voteCountInput = document.getElementById('voteCount');
+            const amountInput = document.getElementById('amount');
+            
+            votingForm.reset();
+            voteCountInput.value = '1';
+            amountInput.value = '1.00';
+            updateTotalAmount();
+            
+            const votingModal = document.getElementById('votingModal');
+            votingModal.style.display = 'block';
+            votingModal.classList.add('slide-up');
+        }
+
+        // Close voting modal
+        function closeModal() {
+            const votingModal = document.getElementById('votingModal');
+            votingModal.style.display = 'none';
+            votingModal.classList.remove('slide-up');
+            selectedContestant = null;
+        }
+
+        // Update total amount
+        function updateTotalAmount() {
+            const voteCount = parseInt(document.getElementById('voteCount').value) || 0;
+            const amountPerVote = parseFloat(document.getElementById('amount').value) || 0;
+            const total = voteCount * amountPerVote;
+            
+            document.getElementById('totalAmount').textContent = `GHS ${total.toFixed(2)}`;
+        }
+
+        // Handle vote submission (demo version)
+        function handleVoteSubmission(event) {
+            event.preventDefault();
+            
+            if (!selectedContestant) {
+                showNotification('No contestant selected', 'error');
+                return;
+            }
+            
+            const formData = new FormData(event.target);
+            const voteCount = parseInt(formData.get('voteCount'));
+            const amount = parseFloat(formData.get('amount'));
+            
+            // Simulate vote processing
+            selectedContestant.votes += voteCount;
+            
+            // Update UI
+            renderContestants();
+            updateChart();
+            
+            // Show success message
+            showNotification(`Vote cast successfully for ${selectedContestant.name}!`, 'success');
+            
+            // Show payment instructions
+            showPaymentInstructions(voteCount, amount);
+            
+            closeModal();
+        }
+
+        // Show payment instructions
+        function showPaymentInstructions(voteCount, amount) {
+            const totalAmount = (voteCount * amount).toFixed(2);
+            
+            const instructions = `
+                <div style="background: linear-gradient(135deg, #ff69b4, #87ceeb); padding: 20px; border-radius: 15px; color: white; margin: 20px 0;">
+                    <h3 style="margin-bottom: 15px;">📱 MTN Mobile Money Payment</h3>
+                    <p><strong>Account Number:</strong> 0555256730</p>
+                    <p><strong>Amount:</strong> GHS ${totalAmount}</p>
+                    <p><strong>Reference:</strong> ${selectedContestant.name}</p>
+                    <p><strong>Votes:</strong> ${voteCount}</p>
+                    <hr style="margin: 15px 0; border-color: rgba(255,255,255,0.3);">
+                    <p style="font-size: 14px;">Please complete the payment to confirm your votes. Your votes will be counted once payment is confirmed.</p>
+                </div>
+            `;
+            
+            showNotification('Payment instructions displayed! Check the notification.', 'info');
+        }
+
+        // Download app function
+        function downloadApp() {
+            showNotification('Download link will be available soon!', 'info');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: '#4CAF50',
+                error: '#f44336',
+                info: '#2196F3',
+                warning: '#ff9800'
+            };
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.style.background = colors[type] || colors.info;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOutRight 0.3s ease-in';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+
+        console.log('🎉 FACE OF NEW LIFE STUDY CAMP 2025 Voting Application (Demo) Loaded!');
+        console.log('📱 MTN Mobile Money: 0555256730');
+        console.log('👑 Ready to cast votes for your favorite contestants!');
+    </script>
+</body>
+</html> 
